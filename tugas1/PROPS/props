@@ -1,0 +1,48 @@
+import React, { useState } from "react";
+import Greeting from "./components/Greeting";
+import Card from "./components/Card";
+import "./App.css";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div
+      style={{
+        fontFamily: "Arial, sans-serif",
+        padding: "20px",
+        maxWidth: "600px",
+        margin: "0 auto",
+      }}
+    >
+      <h1><b>KAMI BOCIL</b></h1>
+
+      {/* 🔹 Child Component menerima props */}
+      <Greeting name="Budi" />
+      <Greeting name="Siti" />
+
+      {/* 🔹 Reusable Component dengan props children */}
+      <Card title="Tentang Kami">
+        <p>Kami Bocil Developer yang senang belajar React ⚛️</p>
+      </Card>
+
+      <Card title="Hobi Kami">
+        <ul>
+          <li>Bermain game</li>
+          <li>Membaca komik</li>
+          <li>Koding bareng teman</li>
+        </ul>
+      </Card>
+
+      <Card title="Hitung Angka">
+        <p>Nilai saat ini: <strong>{count}</strong></p>
+        <button onClick={() => setCount(count + 1)}>Tambah</button>
+        <button onClick={() => setCount(count - 1)} style={{ marginLeft: "10px" }}>
+          Kurangi
+        </button>
+      </Card>
+    </div>
+  );
+}
+
+export default App;

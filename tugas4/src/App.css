@@ -1,0 +1,197 @@
+/* 🌈 Background dan layout dasar */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap");
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  background: linear-gradient(135deg, #ff6f61, #ffb199);
+  color: #2c2c2c;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease-in-out;
+}
+
+/* 🔹 Container utama */
+.app-container {
+  width: 90%;
+  max-width: 1200px;
+  padding: 3rem 2rem;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  box-shadow: 0 15px 40px rgba(255, 111, 97, 0.35);
+  text-align: center;
+  animation: fadeInUp 1.2s ease;
+}
+
+/* ✨ Animasi muncul lembut */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🏷 Judul */
+.title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #b71c1c;
+  margin-bottom: 3rem;
+  letter-spacing: 1.2px;
+  text-shadow: 1px 2px 4px rgba(183, 28, 28, 0.25);
+}
+
+/* 🧱 Grid View */
+.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  padding: 0 1rem;
+}
+
+/* 🧑‍💼 Kartu Grid */
+.grid-card {
+  background: linear-gradient(145deg, #ffffff, #f9f9f9);
+  border-radius: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 2rem 1.6rem;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #ff6f61, #ff8a65, #ffb199);
+  border-radius: 24px 24px 0 0;
+}
+
+.grid-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 14px 32px rgba(244, 67, 54, 0.25);
+}
+
+/* 🧑 Avatar lingkaran */
+.avatar-circle {
+  background: linear-gradient(135deg, #e53935, #ff7043);
+  color: white;
+  font-weight: 700;
+  font-size: 1.6rem;
+  width: 80px;
+  height: 80px;
+  margin: 1rem auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 15px rgba(229, 57, 53, 0.4);
+  transition: transform 0.4s ease;
+}
+
+.grid-card:hover .avatar-circle {
+  transform: rotate(8deg) scale(1.1);
+}
+
+/* 🧾 Nama, email, dan perusahaan */
+.grid-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #b71c1c;
+  margin: 0.8rem 0 0.3rem;
+  letter-spacing: 0.5px;
+}
+
+.grid-email {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.3rem;
+}
+
+.grid-company {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+/* 📋 Info tambahan */
+.grid-info {
+  font-size: 0.9rem;
+  color: #333;
+  border-top: 1px solid #eee;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  text-align: left;
+}
+
+.grid-info p {
+  margin: 4px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.grid-info strong {
+  color: #d32f2f;
+}
+
+/* 🔄 Loading state */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.spinner {
+  border: 4px solid #ffe0e0;
+  border-top: 4px solid #e53935;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  margin-top: 1rem;
+  color: #b71c1c;
+  font-weight: 600;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ⚠ Error state */
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #ffebee;
+}
+
+.error-text {
+  color: #b71c1c;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
